@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "start:tunnel": "node server.js & lt --port 3456 --subdomain clipdoodle-studio-api",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@netlify/functions": "^6.2.0",
