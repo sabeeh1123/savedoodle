@@ -11,7 +11,7 @@ npm start
 
 Open [http://localhost:3456](http://localhost:3456).
 
-The backend requires Node.js 22 or newer so yt-dlp can use Node to solve YouTube's JavaScript player challenges.
+The backend requires Node.js 22 or newer so yt-dlp can use Node to solve YouTube's JavaScript player challenges. It uses yt-dlp nightly builds to pick up YouTube extractor fixes between stable releases.
 
 ## Option 2: Deploy to Netlify (Git / Netlify CLI — Recommended)
 
