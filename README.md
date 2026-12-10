@@ -1,0 +1,29 @@
+# clipdoodle® — Independent Sketchbook Media Archiver
+
+An animated, doodle-styled web application for archiving **Short Reels**, **HD Video & Shorts**, **Pin Boards**, **TikTok**, **X/Twitter**, **Reddit**, **Threads**, **Facebook**, **Vimeo**, and **SoundCloud** links.
+
+## Option 1: Run Full Engine Locally (`yt-dlp` + `ffmpeg`)
+
+```bash
+npm install
+npm start
+```
+
+Open [http://localhost:3456](http://localhost:3456).
+
+## Option 2: Deploy to Netlify (Git / Netlify CLI — Recommended)
+
+The repository includes [netlify.toml](netlify.toml) and a serverless API at [netlify/functions/api.js](netlify/functions/api.js) (`publish = "web"`, `node_bundler = "esbuild"`):
+
+```bash
+npm install -g netlify-cli
+netlify deploy --prod
+```
+
+Or push this folder (`public/`) to GitHub and connect it in Netlify — Netlify automatically reads `netlify.toml`, builds `web/`, and deploys `/api/*` via Netlify Functions.
+
+> **Note:** Netlify Functions run in a serverless environment without `yt-dlp.exe` / `FFmpeg`. Pinterest, Instagram embed, and direct YouTube streams work natively; for 4K muxing, clip trimming, or TikTok/X/Reddit/SoundCloud, point **Custom Backend API URL** (inside **Engine & Cookies**) to a hosted `server.js` instance.
+
+## Option 3: Netlify Drop (Drag & Drop `.zip`)
+
+Drag and drop `clipdoodle-netlify-drop.zip` onto [app.netlify.com/drop](https://app.netlify.com/drop). It contains the ready-to-serve static frontend (`index.html`, `styles.css`, `app.js`, `_redirects`), and you can connect any running `server.js` backend URL in **Engine & Cookies**.

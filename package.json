@@ -1,0 +1,22 @@
+{
+  "name": "medialink-downloader",
+  "version": "1.0.0",
+  "description": "Web app for downloading YouTube videos/Shorts, Instagram Reels/posts, and Pinterest pins/videos from links.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "start:tunnel": "node server.js & lt --port 3456 --subdomain clipdoodle-studio-api",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@netlify/functions": "^6.2.0",
+    "cheerio": "^1.0.0",
+    "express": "^5.1.0",
+    "ffmpeg-static": "^5.2.0",
+    "serverless-http": "^4.0.0"
+  },
+  "devDependencies": {
+    "localtunnel": "^2.0.2"
+  }
+}

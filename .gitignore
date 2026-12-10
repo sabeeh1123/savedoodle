@@ -1,0 +1,6 @@
+node_modules/
+bin/
+.cookies/
+.netlify/
+*.zip
+.DS_Store

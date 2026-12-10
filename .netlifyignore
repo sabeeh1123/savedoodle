@@ -1,0 +1,6 @@
+bin/
+.cookies/
+*.zip
+server.js
+src/ytdlp.js
+src/jobs.js

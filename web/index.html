@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>clipdoodle® — Independent Sketchbook Media Archiver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- Floating Background Sketchbook Doodles -->
+      <div class="bg-doodles" aria-hidden="true">
+        <svg class="float-doodle d1" viewBox="0 0 60 60" fill="none">
+          <path d="M12 44L44 12L50 18L18 50L9 51L12 44Z" fill="#F2CD7E" stroke="#1D2C38" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M38 18L44 24" stroke="#1D2C38" stroke-width="2"/>
+        </svg>
+        <svg class="float-doodle d2" viewBox="0 0 64 32" fill="none">
+          <path d="M4 18C12 6 20 26 28 14C36 4 44 24 52 14C56 10 59 12 61 15" stroke="#E3976B" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Top Pill Navigation -->
+      <header class="nav-wrap">
+        <nav class="pill-nav" aria-label="Primary navigation">
+          <a href="#top" class="brand">
+            <span class="brand-badge" aria-hidden="true">c.</span>
+            <span class="brand-name">clipdoodle<sup class="reg">®</sup></span>
+          </a>
+
+          <div class="nav-links">
+            <a href="#top" class="nav-link active">Archiver</a>
+            <a href="#platforms" class="nav-link">Formats</a>
+            <a href="#collection" class="nav-link">Sketchbook</a>
+            <button type="button" id="openLegalBtn" class="nav-link nav-btn-link">Terms &amp; Art</button>
+            <button type="button" id="openSettingsBtn" class="nav-cta">
+              <span class="status-dot" id="engineDot" title="Engine status"></span>
+              Engine &amp; Cookies
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Hero Section -->
+      <main id="top">
+        <section class="hero">
+          <div class="hero-left reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              INDEPENDENT MEDIA ARCHIVER · 10+ FORMATS &amp; SITES
+            </div>
+
+            <h1 class="hero-title">
+              Drop a link.<br />
+              Keep the<br />
+              <span class="pill-highlight pill-ink">
+                moment.
+                <svg class="doodle-burst anim-burst" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M6 20L15 11M18 24L29 21M12 6L15 15" stroke="#1D2C38" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h1>
+
+            <p class="hero-copy">
+              Save your personal clips, Creative Commons videos, short reels, pin boards, and audio tracks in seconds—wrapped in an original, distraction-free sketchbook UI.
+            </p>
+
+            <!-- Link Input Sketch Box -->
+            <form id="resolveForm" class="link-box" autocomplete="off">
+              <div class="input-row">
+                <span class="platform-chip" id="detectedPlatformChip">Any public link</span>
+                <input
+                  id="urlInput"
+                  type="url"
+                  inputmode="url"
+                  placeholder="Paste a reel, video, short, pin, or audio link..."
+                  aria-label="Media URL"
+                  required
+                />
+                <button type="button" id="clearInputBtn" class="icon-btn hidden" title="Clear link" aria-label="Clear link">
+                  ✕
+                </button>
+              </div>
+              <div class="hero-actions">
+                <button type="submit" id="fetchBtn" class="btn btn-ink">
+                  <span class="btn-label">Inspect Link</span>
+                  <span class="btn-spinner hidden" aria-hidden="true"></span>
+                </button>
+                <button type="button" id="pasteBtn" class="btn btn-outline">
+                  Paste from clipboard
+                </button>
+              </div>
+            </form>
+
+            <div id="errorBanner" class="sketch-alert hidden" role="alert"></div>
+
+            <div class="micro-caption">
+              ORIGINAL DOODLE ART · EPHEMERAL STREAMING · ZERO SERVER STORAGE
+            </div>
+          </div>
+
+          <!-- Right Animated Hand-Drawn Illustration -->
+          <div class="hero-right reveal">
+            <div class="doodle-stage">
+              <svg class="sparkle-star anim-spin" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M20 3V37M3 20H37M8 8L32 32M32 8L8 32" stroke="#1D2C38" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+
+              <svg class="hero-svg" viewBox="0 0 380 370" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated original doodle character sketching and waving">
+                <!-- Folded paper accent behind circle -->
+                <path class="anim-float-slow" d="M52 108L24 54L88 42L96 96L52 108Z" fill="#2A4254" stroke="#1D2C38" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Warm terracotta backdrop circle -->
+                <circle cx="195" cy="182" r="142" fill="#E3976B" stroke="#1D2C38" stroke-width="3"/>
+                <!-- Folded page corner inside top-right of circle -->
+                <path d="M284 72L318 112L268 104L284 72Z" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.4" stroke-linejoin="round"/>
+
+                <!-- Character Group (gentle bob) -->
+                <g class="mascot-body">
+                  <!-- Character Torso -->
+                  <path d="M110 315C114 252 145 228 194 228C243 228 274 252 278 315" fill="#263B4B" stroke="#1D2C38" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Striped shirt -->
+                  <path d="M150 238C164 232 224 232 238 238L244 319C212 325 178 325 144 319L150 238Z" fill="#E3976B" stroke="#1D2C38" stroke-width="2.6"/>
+                  <path d="M148 258H240M146 278H242M145 298H243" stroke="#1D2C38" stroke-width="3"/>
+
+                  <!-- Neck -->
+                  <rect x="179" y="198" width="30" height="34" rx="10" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.8"/>
+
+                  <!-- Hair & Head -->
+                  <path d="M140 120C132 82 162 56 194 60C226 54 256 80 248 122C258 134 250 158 242 162H146C138 158 130 134 140 120Z" fill="#1D2C38"/>
+                  <path d="M148 130C148 102 168 88 194 88C220 88 240 102 240 130V154C240 182 220 202 194 202C168 202 148 182 148 154V130Z" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.8"/>
+                  <!-- Hair swoop -->
+                  <path d="M148 124C160 102 184 96 196 106C208 94 232 102 240 124C230 100 208 86 194 88C178 86 156 100 148 124Z" fill="#1D2C38"/>
+                  <!-- Ears -->
+                  <circle cx="144" cy="146" r="8" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.5"/>
+                  <circle cx="244" cy="146" r="8" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.5"/>
+
+                  <!-- Glasses -->
+                  <circle cx="174" cy="138" r="15" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.6"/>
+                  <circle cx="214" cy="138" r="15" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.6"/>
+                  <path d="M189 138H199M148 135L159 137M229 137L240 135" stroke="#1D2C38" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Blinking Eyes -->
+                  <g class="mascot-eyes">
+                    <circle cx="174" cy="138" r="3.2" fill="#1D2C38"/>
+                    <circle cx="214" cy="138" r="3.2" fill="#1D2C38"/>
+                  </g>
+
+                  <!-- Beard & smile -->
+                  <path d="M158 156C162 186 176 198 194 198C212 198 226 186 230 156C220 150 206 152 194 152C182 152 168 150 158 156Z" fill="#1D2C38"/>
+                  <path d="M182 164C188 171 200 171 206 164" stroke="#FAF5EC" stroke-width="2.6" stroke-linecap="round"/>
+
+                  <!-- Waving hand -->
+                  <g class="mascot-hand">
+                    <path d="M262 260L292 204C295 196 306 198 304 208L292 232L312 198C316 190 326 194 322 204L304 238L322 214C327 208 335 214 330 222L302 264L278 278" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+
+                <!-- Floating Media Sketch Card -->
+                <g class="anim-float-card">
+                  <g transform="translate(32 178) rotate(-10)">
+                    <rect width="64" height="50" rx="11" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.5"/>
+                    <polygon points="26,16 26,34 42,25" fill="#E3976B" stroke="#1D2C38" stroke-width="2" stroke-linejoin="round"/>
+                  </g>
+                </g>
+
+                <!-- Floating Music Note Sketch Card -->
+                <g class="anim-float-note">
+                  <g transform="translate(278 258) rotate(8)">
+                    <rect width="48" height="40" rx="10" fill="#F2CD7E" stroke="#1D2C38" stroke-width="2.4"/>
+                    <path d="M21 28V14L31 11V25" stroke="#1D2C38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="18" cy="28" r="3.5" fill="#1D2C38"/>
+                    <circle cx="28" cy="25" r="3.5" fill="#1D2C38"/>
+                  </g>
+                </g>
+
+                <!-- Motion doodle ticks -->
+                <path class="anim-burst" d="M332 164L348 152M342 182L358 179M336 202L350 208" stroke="#1D2C38" stroke-width="2.3" stroke-linecap="round"/>
+              </svg>
+
+              <!-- Tilted Sticky Note -->
+              <div class="sticky-note">
+                100% original doodle studio.<br />
+                Fast, clean, &amp; personal-use first.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resolved Media Card -->
+        <section id="resultSection" class="result-section hidden" aria-live="polite">
+          <div class="result-card pop-in">
+            <div class="result-head">
+              <div class="result-badges">
+                <span id="resultPlatformBadge" class="badge badge-peach">Media</span>
+                <span id="resultTypeBadge" class="badge badge-ink">Video</span>
+                <span id="resultEngineBadge" class="badge badge-outline">engine</span>
+              </div>
+              <button type="button" id="closeResultBtn" class="icon-btn" title="Dismiss" aria-label="Dismiss">✕</button>
+            </div>
+
+            <div class="result-body">
+              <div class="thumb-frame">
+                <img id="resultThumb" src="" alt="Media thumbnail preview" />
+                <span id="resultDuration" class="duration-pill hidden">0:00</span>
+              </div>
+
+              <div class="result-meta">
+                <h2 id="resultTitle" class="result-title">Media Title</h2>
+                <p id="resultAuthor" class="result-author">Creator</p>
+
+                <!-- Optional Filename & Clip Trimmer Controls -->
+                <div class="tweak-row">
+                  <label class="tweak-field">
+                    <span>SAVE AS NAME</span>
+                    <input id="customNameInput" type="text" placeholder="Filename..." />
+                  </label>
+                  <label class="tweak-field tweak-sm">
+                    <span>CLIP START (OPT)</span>
+                    <input id="clipStartInput" type="text" placeholder="0:00" />
+                  </label>
+                  <label class="tweak-field tweak-sm">
+                    <span>CLIP END (OPT)</span>
+                    <input id="clipEndInput" type="text" placeholder="0:30" />
+                  </label>
+                </div>
+
+                <div class="formats-label">CHOOSE FORMAT &amp; QUALITY</div>
+                <div id="formatsGrid" class="formats-grid"></div>
+
+                <!-- Download Progress Drawer -->
+                <div id="progressWrap" class="progress-wrap hidden">
+                  <div class="progress-top">
+                    <span id="progressText">Preparing download...</span>
+                    <button type="button" id="cancelJobBtn" class="text-btn">Cancel</button>
+                  </div>
+                  <div class="progress-track">
+                    <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+                  </div>
+                  <div id="saveAgainWrap" class="save-again hidden">
+                    <a id="saveAgainLink" href="#" class="btn btn-ink btn-sm">Save File Again</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Carousel / Multi-item gallery -->
+            <div id="carouselWrap" class="carousel-wrap hidden">
+              <div class="formats-label">CAROUSEL / SLIDE ITEMS</div>
+              <div id="carouselGrid" class="carousel-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Continuous Animated Diagonal Ribbon -->
+        <div class="ribbon-wrap" aria-hidden="true">
+          <div class="diagonal-ribbon">
+            <div class="ribbon-marquee">
+              <div class="ribbon-track">
+                <span>Short Reels</span>
+                <span class="ribbon-star">✴</span>
+                <span>HD Video &amp; Shorts</span>
+                <span class="ribbon-star">✴</span>
+                <span>Pin Boards &amp; Originals</span>
+                <span class="ribbon-star">✴</span>
+                <span>Clip Trimmer (Start → End)</span>
+                <span class="ribbon-star">✴</span>
+                <span>TikTok · X · Reddit · SoundCloud</span>
+                <span class="ribbon-star">✴</span>
+                <span>MP4 · MP3 · M4A · JPG</span>
+                <span class="ribbon-star">✴</span>
+              </div>
+              <div class="ribbon-track" aria-hidden="true">
+                <span>Short Reels</span>
+                <span class="ribbon-star">✴</span>
+                <span>HD Video &amp; Shorts</span>
+                <span class="ribbon-star">✴</span>
+                <span>Pin Boards &amp; Originals</span>
+                <span class="ribbon-star">✴</span>
+                <span>Clip Trimmer (Start → End)</span>
+                <span class="ribbon-star">✴</span>
+                <span>TikTok · X · Reddit · SoundCloud</span>
+                <span class="ribbon-star">✴</span>
+                <span>MP4 · MP3 · M4A · JPG</span>
+                <span class="ribbon-star">✴</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supported Formats & Capabilities Section -->
+        <section id="platforms" class="skills-section reveal">
+          <div class="skills-left">
+            <h2 class="section-heading">
+              Simple links.<br />
+              Playful
+              <span class="pill-highlight pill-peach">
+                tools.
+                <svg class="doodle-burst-bottom anim-burst" viewBox="0 0 34 30" fill="none" aria-hidden="true">
+                  <path d="M6 6L12 18M18 4L19 17M29 7L24 19" stroke="#1D2C38" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h2>
+            <p class="skills-sub">
+              Every icon, badge, and motion curve is original hand-crafted SVG artwork—supporting 10+ media sources without third-party trademarks.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="doodle-tile">
+              <div class="tile-icon">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="7" y="10" width="34" height="28" rx="6" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.2"/>
+                  <path d="M7 18H41M16 10L20 18M28 10L32 18" stroke="#1D2C38" stroke-width="2.2"/>
+                  <polygon points="21,23 21,33 30,28" fill="#E3976B" stroke="#1D2C38" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Short-Form Reels</h3>
+                <p>Reels, TikTok, Threads &amp; social video clips.</p>
+              </div>
+            </article>
+
+            <article class="doodle-tile">
+              <div class="tile-icon">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="6" y="12" width="36" height="24" rx="8" fill="#E3976B" stroke="#1D2C38" stroke-width="2.2"/>
+                  <polygon points="20,18 20,30 31,24" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>HD Video &amp; Audio</h3>
+                <p>Up to 4K MP4, MP3/M4A audio &amp; cover JPGs.</p>
+              </div>
+            </article>
+
+            <article class="doodle-tile">
+              <div class="tile-icon">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M12 24L25 11H37V23L24 36L12 24Z" fill="#F2CD7E" stroke="#1D2C38" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="30" cy="18" r="2.5" fill="#1D2C38"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Pin Boards &amp; Posts</h3>
+                <p>Video pins, X/Reddit clips &amp; original images.</p>
+              </div>
+            </article>
+
+            <article class="doodle-tile">
+              <div class="tile-icon">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="8" y="11" width="32" height="26" rx="5" fill="#FAF5EC" stroke="#1D2C38" stroke-width="2.2"/>
+                  <path d="M16 20V28M32 20V28M16 24H32" stroke="#1D2C38" stroke-width="2.3" stroke-linecap="round"/>
+                  <circle cx="24" cy="24" r="3.5" fill="#E3976B" stroke="#1D2C38" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Custom Clip Trimmer</h3>
+                <p>Cut just the Start → End snippet you need.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Blush-Peach Collection / Recent Downloads Band -->
+        <section id="collection" class="collection-band reveal">
+          <div class="collection-inner">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              RECENT ARCHIVES
+            </div>
+
+            <div class="collection-header">
+              <h2 class="section-heading">
+                Saved to your
+                <span class="pill-highlight pill-ink">
+                  sketchbook.
+                  <svg class="doodle-burst-sm anim-burst" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+                    <path d="M5 17L13 8M16 19L25 16" stroke="#1D2C38" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </h2>
+              <button type="button" id="clearHistoryBtn" class="btn btn-outline btn-sm hidden">
+                Clear History
+              </button>
+            </div>
+
+            <div id="historyGrid" class="showcase-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-left">
+          <span>clipdoodle® · Independent tool with 100% original doodle UI. Not affiliated with any social platform.</span>
+          <button type="button" id="footerLegalBtn" class="text-btn">Copyright &amp; Personal-Use Policy</button>
+        </div>
+        <span id="footerEngineStatus">Checking local engine...</span>
+      </footer>
+    </div>
+
+    <!-- Settings / Cookies Modal -->
+    <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card pop-in">
+        <div class="modal-head">
+          <h3 id="modalTitle">Engine &amp; Cookies</h3>
+          <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-section">
+          <div class="formats-label">LOCAL / SERVERLESS EXTRACTION ENGINE</div>
+          <p id="modalEngineInfo" class="modal-text">Checking yt-dlp and FFmpeg status...</p>
+          <button type="button" id="initEngineBtn" class="btn btn-outline btn-sm">
+            Initialize / Verify yt-dlp
+          </button>
+        </div>
+
+        <div class="modal-section">
+          <div class="formats-label">CUSTOM BACKEND API URL (OPTIONAL FOR NETLIFY DROP)</div>
+          <p class="modal-text">
+            Leave blank when running via Netlify Functions or <code>npm start</code>. If you deployed static files only, paste your backend URL (e.g. <code>http://localhost:3456</code>).
+          </p>
+          <div class="modal-actions">
+            <input id="apiBaseInput" type="url" placeholder="https://your-backend.example.com" style="flex:1;min-width:200px;border:1.5px solid #1d2c38;border-radius:10px;padding:8px 10px;background:#faf5ec;font-family:inherit;font-size:0.84rem;" />
+            <button type="button" id="saveApiBaseBtn" class="btn btn-ink btn-sm">Save URL</button>
+            <button type="button" id="resetApiBaseBtn" class="btn btn-outline btn-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="formats-label">OPTIONAL COOKIES.TXT (FOR YOUR OWN LOGGED-IN LINKS)</div>
+          <p class="modal-text">
+            Public links resolve automatically. For your own account-gated clips, you can paste Netscape-format cookies here (stored locally in <code>.cookies/cookies.txt</code>).
+          </p>
+          <textarea
+            id="cookiesTextarea"
+            rows="5"
+            placeholder="# Netscape HTTP Cookie File&#10;.example.com&#9;TRUE&#9;/&#9;TRUE&#9;..."
+          ></textarea>
+          <div class="modal-actions">
+            <button type="button" id="saveCookiesBtn" class="btn btn-ink btn-sm">Save Cookies</button>
+            <button type="button" id="clearCookiesBtn" class="btn btn-outline btn-sm">Remove Saved Cookies</button>
+            <span id="cookiesStatusMsg" class="cookies-msg"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Original Art, Trademark & Copyright Policy Modal -->
+    <div id="legalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="modal-card pop-in">
+        <div class="modal-head">
+          <h3 id="legalModalTitle">Original Art &amp; Copyright Policy</h3>
+          <button type="button" id="closeLegalBtn" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-section">
+          <div class="formats-label">1. INDEPENDENT &amp; NO THIRD-PARTY TRADEMARKS</div>
+          <p class="modal-text">
+            <strong>clipdoodle®</strong> is an independent utility. All illustrations, characters, icons, and styles are 100% original artwork. We do not display third-party brand logos and are not affiliated with, endorsed by, or sponsored by YouTube, Google, Instagram, Meta, Pinterest, TikTok, X, or any other platform.
+          </p>
+        </div>
+
+        <div class="modal-section">
+          <div class="formats-label">2. ZERO HOSTING &amp; EPHEMERAL PROCESSING</div>
+          <p class="modal-text">
+            No third-party videos, images, or copyrighted files are hosted, indexed, or redistributed on this site. Media is resolved strictly on-demand from links you provide and temporary files are automatically purged after delivery.
+          </p>
+        </div>
+
+        <div class="modal-section">
+          <div class="formats-label">3. RESPECT CREATOR RIGHTS (DMCA / FAIR USE)</div>
+          <p class="modal-text">
+            Use this tool only for your own content, public-domain or Creative Commons works, or media you have permission to archive for personal offline reference. Never redistribute copyrighted material without the creator's authorization.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
