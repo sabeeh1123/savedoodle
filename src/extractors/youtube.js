@@ -115,6 +115,7 @@ async function fetchInnertubePlayer(videoId) {
   ];
   const clientNames = { WEB: '1', ANDROID: '3', IOS: '5' };
   let lastError = null;
+  let botCheckDetected = false;
 
   for (const playerClient of playerClients) {
     const res = await fetch(playerUrl, {
@@ -147,8 +148,17 @@ async function fetchInnertubePlayer(videoId) {
 
     const reason =
       data?.playabilityStatus?.reason || `Playability status: ${status || 'unknown'}`;
+    if (/sign in to confirm.*not a bot/i.test(reason)) {
+      botCheckDetected = true;
+    }
     lastError = new Error(
       `YouTube player blocked ${playerClient.clientName} extraction (${reason})`
+    );
+  }
+
+  if (botCheckDetected) {
+    throw new Error(
+      'YouTube is blocking requests from this Netlify function with a bot check. Set BACKEND_API_URL to a hosted yt-dlp backend, or connect one in Engine & Cookies.'
     );
   }
 

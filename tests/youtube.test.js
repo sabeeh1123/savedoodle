@@ -79,6 +79,33 @@ test('reports YouTube player HTTP errors', async () => {
   }
 });
 
+test('explains how to resolve YouTube bot checks on Netlify', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, options = {}) => {
+    if (options.method !== 'POST') return response({ text: pageHtml });
+    return response({
+      json: {
+        playabilityStatus: {
+          status: 'LOGIN_REQUIRED',
+          reason: 'Sign in to confirm you’re not a bot',
+        },
+      },
+    });
+  };
+
+  try {
+    await assert.rejects(
+      extractYouTubeServerless(
+        'https://www.youtube.com/watch?v=abc12345678',
+        { label: 'YouTube' }
+      ),
+      /YouTube is blocking requests from this Netlify function.*BACKEND_API_URL/
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('retries with another player client after an HTTP error', async () => {
   const originalFetch = globalThis.fetch;
   const calls = [];

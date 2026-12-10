@@ -22,7 +22,7 @@ netlify deploy --prod
 
 Or push this folder (`public/`) to GitHub and connect it in Netlify — Netlify automatically reads `netlify.toml`, builds `web/`, and deploys `/api/*` via Netlify Functions.
 
-> **Note:** Netlify Functions run in a serverless environment without `yt-dlp.exe` / `FFmpeg`. Pinterest, Instagram embed, and direct YouTube streams work natively; for 4K muxing, clip trimming, or TikTok/X/Reddit/SoundCloud, point **Custom Backend API URL** (inside **Engine & Cookies**) to a hosted `server.js` instance.
+> **Note:** Netlify Functions run in a serverless environment without `yt-dlp.exe` / `FFmpeg`. YouTube may also block serverless requests with a bot check. For reliable YouTube downloads, 4K muxing, clip trimming, or TikTok/X/Reddit/SoundCloud, point **Custom Backend API URL** (inside **Engine & Cookies**) to a public `server.js` backend with yt-dlp and FFmpeg, or set `BACKEND_API_URL` in Netlify environment variables.
 
 ## Option 3: Netlify Drop (Drag & Drop `.zip`)
 

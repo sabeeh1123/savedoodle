@@ -422,7 +422,7 @@
         <div class="modal-section">
           <div class="formats-label">CUSTOM BACKEND API URL (OPTIONAL FOR NETLIFY DROP)</div>
           <p class="modal-text">
-            Leave blank when running via Netlify Functions or <code>npm start</code>. If you deployed static files only, paste your backend URL (e.g. <code>http://localhost:3456</code>).
+            YouTube may block requests from Netlify Functions. For reliable YouTube support, paste a public URL for a running <code>server.js</code> backend with yt-dlp. A localhost URL only works on this device.
           </p>
           <div class="modal-actions">
             <input id="apiBaseInput" type="url" placeholder="https://your-backend.example.com" style="flex:1;min-width:200px;border:1.5px solid #1d2c38;border-radius:10px;padding:8px 10px;background:#faf5ec;font-family:inherit;font-size:0.84rem;" />

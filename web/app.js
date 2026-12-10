@@ -473,7 +473,7 @@ async function refreshHealth() {
     if (data.mode === 'netlify-serverless') {
       engineDot.classList.add('ready');
       initEngineBtn.classList.add('hidden');
-      const msg = 'Netlify Serverless mode active (Pinterest, Instagram embed & YouTube direct streams).';
+      const msg = 'Netlify serverless mode active. YouTube may require a hosted backend if its bot check blocks this site.';
       footerEngineStatus.textContent = msg;
       modalEngineInfo.textContent = msg;
       return;
