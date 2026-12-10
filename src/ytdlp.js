@@ -272,6 +272,8 @@ export async function probeWithYtDlp(url, platformInfo, { cookiesPath } = {}) {
     '--no-playlist',
     '--no-warnings',
     '--skip-download',
+    '--js-runtimes',
+    'node',
   ];
   if (ffmpegPath) {
     args.push('--ffmpeg-location', ffmpegPath);
@@ -348,6 +350,8 @@ export async function downloadWithYtDlp({
     '--no-warnings',
     '--newline',
     '--progress',
+    '--js-runtimes',
+    'node',
     '-o',
     outTemplate,
   ];

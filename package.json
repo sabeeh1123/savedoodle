@@ -4,6 +4,9 @@
   "description": "Web app for downloading YouTube videos/Shorts, Instagram Reels/posts, and Pinterest pins/videos from links.",
   "main": "server.js",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server.js",
     "start:tunnel": "node server.js & lt --port 3456 --subdomain clipdoodle-studio-api",

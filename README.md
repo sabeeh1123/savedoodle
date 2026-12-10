@@ -11,6 +11,8 @@ npm start
 
 Open [http://localhost:3456](http://localhost:3456).
 
+The backend requires Node.js 22 or newer so yt-dlp can use Node to solve YouTube's JavaScript player challenges.
+
 ## Option 2: Deploy to Netlify (Git / Netlify CLI — Recommended)
 
 The repository includes [netlify.toml](netlify.toml) and a serverless API at [netlify/functions/api.js](netlify/functions/api.js) (`publish = "web"`, `node_bundler = "esbuild"`):
