@@ -8,7 +8,8 @@
     "start": "node server.js",
     "start:tunnel": "node server.js & lt --port 3456 --subdomain clipdoodle-studio-api",
     "dev": "node --watch server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "deploy:cloudflare": "wrangler deploy"
   },
   "dependencies": {
     "@netlify/functions": "^6.2.0",
@@ -18,6 +19,7 @@
     "serverless-http": "^4.0.0"
   },
   "devDependencies": {
-    "localtunnel": "^2.0.2"
+    "localtunnel": "^2.0.2",
+    "wrangler": "4.172.0"
   }
 }
