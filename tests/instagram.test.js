@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { formatInstagramExtractionError } from '../src/extractors/instagram.js';
+import {
+  extractInstagramWithFastSocial,
+  formatInstagramExtractionError,
+} from '../src/extractors/instagram.js';
 import { detectPlatform } from '../src/platforms.js';
 
 test('unwraps Instagram login redirects to the original Reel URL', () => {
@@ -49,5 +52,79 @@ test('preserves unrelated yt-dlp errors', () => {
   assert.equal(
     formatInstagramExtractionError(ytDlpError, new Error('Fallback failed.')),
     ytDlpError
+  );
+});
+
+test('maps FastSocial public Reel media to direct download formats', async (t) => {
+  const rawUrl = 'https://www.instagram.com/reel/Abc123/';
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(new URL(url).pathname, '/v1/media');
+    assert.equal(new URL(url).searchParams.get('url'), rawUrl);
+    assert.equal(options.headers['X-API-Key'], 'test-key');
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        data: {
+          shortcode: 'Abc123',
+          owner_username: 'creator',
+          files: [
+            {
+              type: 'video',
+              url: 'https://scontent.cdninstagram.com/reel.mp4?token=signed',
+              thumbnail_url: 'https://scontent.cdninstagram.com/reel.jpg?token=signed',
+            },
+          ],
+        },
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  });
+
+  const result = await extractInstagramWithFastSocial(
+    rawUrl,
+    { label: 'Short Reel' },
+    'test-key'
+  );
+
+  assert.equal(result.engine, 'fastsocial');
+  assert.equal(result.author, 'creator');
+  assert.equal(result.mediaType, 'video');
+  assert.equal(result.formats[0].mode, 'direct');
+  assert.equal(
+    result.formats[0].directUrl,
+    'https://scontent.cdninstagram.com/reel.mp4?token=signed'
+  );
+  assert.equal(
+    result.thumbnail,
+    'https://scontent.cdninstagram.com/reel.jpg?token=signed'
+  );
+});
+
+test('rejects FastSocial media links outside Instagram CDNs', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () =>
+    new Response(
+      JSON.stringify({
+        ok: true,
+        data: {
+          files: [
+            {
+              type: 'video',
+              url: 'https://example.com/reel.mp4',
+              thumbnail_url: null,
+            },
+          ],
+        },
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    )
+  );
+
+  await assert.rejects(
+    extractInstagramWithFastSocial(
+      'https://www.instagram.com/reel/Abc123/',
+      { label: 'Short Reel' },
+      'test-key'
+    ),
+    /no usable Instagram CDN media URLs/
   );
 });

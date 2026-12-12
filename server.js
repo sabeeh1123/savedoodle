@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import {
   extractInstagramFallback,
+  extractInstagramWithFastSocial,
   formatInstagramExtractionError,
 } from './src/extractors/instagram.js';
 import { extractPinterestPin } from './src/extractors/pinterest.js';
@@ -129,13 +130,36 @@ app.post('/api/resolve', async (req, res) => {
         }
       }
     } else if (platformInfo.platform === 'instagram') {
-      try {
-        result = await probeWithYtDlp(platformInfo.url, platformInfo, { cookiesPath });
-      } catch (ytErr) {
+      let fastSocialError = null;
+      const fastSocialKey = process.env.FASTSOCIAL_API_KEY?.trim();
+
+      if (fastSocialKey) {
         try {
-          result = await extractInstagramFallback(platformInfo.url, platformInfo);
-        } catch (fallbackErr) {
-          throw formatInstagramExtractionError(ytErr, fallbackErr);
+          result = await extractInstagramWithFastSocial(
+            platformInfo.url,
+            platformInfo,
+            fastSocialKey
+          );
+        } catch (err) {
+          fastSocialError = err;
+        }
+      }
+
+      if (!result) {
+        try {
+          result = await probeWithYtDlp(platformInfo.url, platformInfo, { cookiesPath });
+        } catch (ytErr) {
+          try {
+            result = await extractInstagramFallback(platformInfo.url, platformInfo);
+          } catch (fallbackErr) {
+            const extractionError = formatInstagramExtractionError(ytErr, fallbackErr);
+            if (fastSocialError) {
+              throw new Error(
+                `FastSocial lookup failed: ${fastSocialError.message}. ${extractionError.message}`
+              );
+            }
+            throw extractionError;
+          }
         }
       }
     } else if (platformInfo.platform === 'youtube') {

@@ -21,6 +21,107 @@ function unescapeUrl(str) {
     .replace(/&amp;/g, '&');
 }
 
+function instagramCdnUrl(rawUrl) {
+  try {
+    const url = new URL(rawUrl);
+    const host = url.hostname.toLowerCase();
+    const isInstagramCdn =
+      host === 'cdninstagram.com' ||
+      host.endsWith('.cdninstagram.com') ||
+      host === 'fbcdn.net' ||
+      host.endsWith('.fbcdn.net');
+
+    return url.protocol === 'https:' && isInstagramCdn ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function extractInstagramWithFastSocial(rawUrl, platformInfo, apiKey) {
+  if (!apiKey?.trim()) {
+    throw new Error('FastSocial API key is not configured.');
+  }
+
+  const endpoint = new URL('https://data.fastsocial.co/v1/media');
+  endpoint.searchParams.set('url', rawUrl);
+
+  const response = await fetch(endpoint, {
+    headers: {
+      Accept: 'application/json',
+      'X-API-Key': apiKey.trim(),
+    },
+    signal: AbortSignal.timeout(30_000),
+  });
+
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error(`FastSocial returned invalid JSON (HTTP ${response.status}).`);
+  }
+
+  if (!response.ok || payload?.ok !== true) {
+    const code = payload?.error?.code;
+    const message = payload?.error?.message;
+    const detail = message || code || 'Unexpected API response.';
+    throw new Error(`FastSocial API failed (HTTP ${response.status}): ${detail}`);
+  }
+
+  const files = Array.isArray(payload.data?.files)
+    ? payload.data.files
+        .filter((file) => file?.type === 'video' || file?.type === 'image')
+        .map((file) => ({
+          type: file.type,
+          url: instagramCdnUrl(file.url),
+          thumbnail: instagramCdnUrl(file.thumbnail_url),
+        }))
+        .filter((file) => file.url)
+    : [];
+
+  if (files.length === 0) {
+    throw new Error('FastSocial returned no usable Instagram CDN media URLs.');
+  }
+
+  const videoCount = files.filter((file) => file.type === 'video').length;
+  const formats = files.map((file, index) => {
+    const ext = file.type === 'video' ? 'mp4' : 'jpg';
+    const label =
+      file.type === 'video'
+        ? videoCount === 1
+          ? 'Reel / Video MP4'
+          : `Video ${index + 1} MP4`
+        : `Image ${index + 1} JPG`;
+
+    return {
+      id: `ig-fast-social-${index + 1}`,
+      label,
+      badge: ext.toUpperCase(),
+      type: file.type,
+      ext,
+      mode: 'direct',
+      directUrl: file.url,
+      sizeLabel: null,
+    };
+  });
+
+  const shortcode = extractShortcode(rawUrl);
+  return {
+    platform: 'instagram',
+    platformLabel: platformInfo.label,
+    url: rawUrl,
+    title: `${platformInfo.label} ${shortcode || ''}`.trim(),
+    author: payload.data.owner_username || null,
+    thumbnail: files.find((file) => file.thumbnail)?.thumbnail ||
+      files.find((file) => file.type === 'image')?.url ||
+      null,
+    duration: null,
+    mediaType: videoCount > 0 ? 'video' : 'image',
+    formats,
+    items: [],
+    engine: 'fastsocial',
+  };
+}
+
 export function formatInstagramExtractionError(ytDlpError, fallbackError) {
   if (!/(?:No video formats found|There is no video in this post)/i.test(ytDlpError?.message || '')) {
     return ytDlpError;
