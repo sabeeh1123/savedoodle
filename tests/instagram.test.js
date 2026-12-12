@@ -9,12 +9,14 @@ test('replaces Instagram no-video errors with the fallback explanation', () => {
   ]) {
     const error = formatInstagramExtractionError(
       new Error(ytDlpMessage),
-      new Error('Instagram blocked anonymous extraction.')
+      new Error(
+        'Instagram blocked anonymous extraction. Check that the post is public, or provide cookies only on a private backend you control.'
+      )
     );
 
     assert.equal(
       error.message,
-      'Instagram could not find playable video formats. Instagram blocked anonymous extraction.'
+      'Instagram could not find playable video formats. Instagram blocked anonymous extraction. Check that the post is public, or provide cookies only on a private backend you control.'
     );
   }
 });

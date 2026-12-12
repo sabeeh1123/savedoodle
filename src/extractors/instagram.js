@@ -150,7 +150,7 @@ export async function extractInstagramFallback(rawUrl, platformInfo) {
   throw (
     lastErr ||
     new Error(
-      'Instagram blocked anonymous extraction for this link. Try adding your Instagram cookies in Settings, or check that the post is public.'
+      'Instagram blocked anonymous extraction for this link. Check that the post is public, or provide cookies only on a private backend you control.'
     )
   );
 }
