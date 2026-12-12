@@ -1,3 +1,42 @@
+function unwrapInstagramLoginRedirect(parsed) {
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+  if (host !== 'instagram.com' || !/^\/accounts\/login\/?$/i.test(parsed.pathname)) {
+    return parsed;
+  }
+
+  let next = parsed.searchParams.get('next');
+  const instagramHosts = new Set(['instagram.com', 'm.instagram.com', 'instagr.am']);
+  const mediaPath = /^\/(?:reel|reels|p|tv)\/[A-Za-z0-9_-]+\/?$/i;
+
+  for (let attempt = 0; next && attempt < 2; attempt += 1) {
+    try {
+      const target = new URL(next, parsed.origin);
+      const targetHost = target.hostname.toLowerCase().replace(/^www\./, '');
+      if (
+        (target.protocol === 'http:' || target.protocol === 'https:') &&
+        instagramHosts.has(targetHost) &&
+        mediaPath.test(target.pathname)
+      ) {
+        target.search = '';
+        target.hash = '';
+        return target;
+      }
+    } catch {
+      break;
+    }
+
+    if (attempt === 0) {
+      try {
+        next = decodeURIComponent(next);
+      } catch {
+        break;
+      }
+    }
+  }
+
+  throw new Error('Instagram sent a login redirect. Paste the original Reel or post link.');
+}
+
 export function detectPlatform(rawUrl) {
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) {
     throw new Error('Please enter a media link.');
@@ -13,6 +52,8 @@ export function detectPlatform(rawUrl) {
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
     throw new Error('Only http:// and https:// URLs are supported.');
   }
+
+  parsed = unwrapInstagramLoginRedirect(parsed);
 
   const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
   const path = parsed.pathname.toLowerCase();
