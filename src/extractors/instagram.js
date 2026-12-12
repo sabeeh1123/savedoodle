@@ -21,6 +21,17 @@ function unescapeUrl(str) {
     .replace(/&amp;/g, '&');
 }
 
+export function formatInstagramExtractionError(ytDlpError, fallbackError) {
+  if (!/(?:No video formats found|There is no video in this post)/i.test(ytDlpError?.message || '')) {
+    return ytDlpError;
+  }
+
+  const reason =
+    fallbackError?.message ||
+    'Instagram may require sign-in, the post may be private, or it may not contain a video.';
+  return new Error(`Instagram could not find playable video formats. ${reason}`);
+}
+
 export async function extractInstagramFallback(rawUrl, platformInfo) {
   const shortcode = extractShortcode(rawUrl);
   const targetUrls = [];

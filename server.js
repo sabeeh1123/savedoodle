@@ -5,7 +5,10 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import { extractInstagramFallback } from './src/extractors/instagram.js';
+import {
+  extractInstagramFallback,
+  formatInstagramExtractionError,
+} from './src/extractors/instagram.js';
 import { extractPinterestPin } from './src/extractors/pinterest.js';
 import { jobManager, streamFileResponse } from './src/jobs.js';
 import { detectPlatform, sanitizeFilename, sanitizeTimestamp } from './src/platforms.js';
@@ -130,8 +133,8 @@ app.post('/api/resolve', async (req, res) => {
       } catch (ytErr) {
         try {
           result = await extractInstagramFallback(platformInfo.url, platformInfo);
-        } catch {
-          throw ytErr;
+        } catch (fallbackErr) {
+          throw formatInstagramExtractionError(ytErr, fallbackErr);
         }
       }
     } else {
