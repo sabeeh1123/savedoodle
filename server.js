@@ -10,6 +10,7 @@ import {
   formatInstagramExtractionError,
 } from './src/extractors/instagram.js';
 import { extractPinterestPin } from './src/extractors/pinterest.js';
+import { extractYouTubeServerless } from './src/extractors/youtube.js';
 import { jobManager, streamFileResponse } from './src/jobs.js';
 import { detectPlatform, sanitizeFilename, sanitizeTimestamp } from './src/platforms.js';
 import { ensureYtDlp, getEngineStatus, probeWithYtDlp } from './src/ytdlp.js';
@@ -135,6 +136,16 @@ app.post('/api/resolve', async (req, res) => {
           result = await extractInstagramFallback(platformInfo.url, platformInfo);
         } catch (fallbackErr) {
           throw formatInstagramExtractionError(ytErr, fallbackErr);
+        }
+      }
+    } else if (platformInfo.platform === 'youtube') {
+      try {
+        result = await probeWithYtDlp(platformInfo.url, platformInfo, { cookiesPath });
+      } catch (ytDlpError) {
+        try {
+          result = await extractYouTubeServerless(platformInfo.url, platformInfo);
+        } catch {
+          throw ytDlpError;
         }
       }
     } else {
