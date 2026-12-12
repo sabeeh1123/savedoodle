@@ -144,8 +144,10 @@ app.post('/api/resolve', async (req, res) => {
       } catch (ytDlpError) {
         try {
           result = await extractYouTubeServerless(platformInfo.url, platformInfo);
-        } catch {
-          throw ytDlpError;
+        } catch (playerError) {
+          throw new Error(
+            `yt-dlp failed: ${ytDlpError.message}. YouTube player API fallback failed: ${playerError.message}`
+          );
         }
       }
     } else {
