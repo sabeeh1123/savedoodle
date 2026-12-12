@@ -42,8 +42,13 @@ export async function extractInstagramWithFastSocial(rawUrl, platformInfo, apiKe
     throw new Error('FastSocial API key is not configured.');
   }
 
+  const shortcode = extractShortcode(rawUrl);
+  if (!shortcode) {
+    throw new Error('Could not read the Instagram post shortcode.');
+  }
+
   const endpoint = new URL('https://data.fastsocial.co/v1/media');
-  endpoint.searchParams.set('url', rawUrl);
+  endpoint.searchParams.set('shortcode', shortcode);
 
   const response = await fetch(endpoint, {
     headers: {
@@ -104,7 +109,6 @@ export async function extractInstagramWithFastSocial(rawUrl, platformInfo, apiKe
     };
   });
 
-  const shortcode = extractShortcode(rawUrl);
   return {
     platform: 'instagram',
     platformLabel: platformInfo.label,

@@ -59,7 +59,8 @@ test('maps FastSocial public Reel media to direct download formats', async (t) =
   const rawUrl = 'https://www.instagram.com/reel/Abc123/';
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(new URL(url).pathname, '/v1/media');
-    assert.equal(new URL(url).searchParams.get('url'), rawUrl);
+    assert.equal(new URL(url).searchParams.get('shortcode'), 'Abc123');
+    assert.equal(new URL(url).searchParams.has('url'), false);
     assert.equal(options.headers['X-API-Key'], 'test-key');
     return new Response(
       JSON.stringify({
