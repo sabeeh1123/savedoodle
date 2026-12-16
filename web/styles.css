@@ -1284,6 +1284,101 @@ header, main, footer {
   color: var(--ink-soft);
 }
 
+/* Free Downloader Tools */
+.tools-section {
+  max-width: 1120px;
+  margin: 0 auto 64px;
+  padding: 0 24px;
+}
+
+.tools-grid {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tool-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 16px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.tool-link:hover {
+  transform: translate(-2px, -3px) rotate(-0.5deg);
+  box-shadow: 5px 6px 0 var(--ink);
+}
+
+.tool-link strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.tool-link span {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.tool-link.is-current {
+  background: var(--peach);
+}
+
+.tool-link.is-current span {
+  color: var(--ink);
+}
+
+/* Tool page intro */
+.tool-intro .tool-copy {
+  margin: 18px 0 0;
+  max-width: 760px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.tool-intro .why-list {
+  margin-top: 22px;
+  max-width: 860px;
+}
+
+/* Footer tools */
+.footer-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-tools a {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 3px 10px;
+  border: 1.5px solid rgba(29, 44, 56, 0.25);
+  border-radius: var(--radius-pill);
+}
+
+.footer-tools a:hover {
+  background: var(--cream-2);
+  color: var(--ink);
+}
+
+.footer-tools a[aria-current="page"] {
+  background: var(--peach);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
 /* Footer */
 .site-footer {
   background: var(--cream);
@@ -1406,6 +1501,8 @@ header, main, footer {
   .hero-svg { max-width: 280px; }
   .skills-grid,
   .why-list { grid-template-columns: 1fr; }
+
+  .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
@@ -1416,4 +1513,5 @@ header, main, footer {
     padding: 10px;
   }
   .nav-links { justify-content: space-between; }
+  .tools-grid { grid-template-columns: 1fr; }
 }
