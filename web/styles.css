@@ -135,20 +135,17 @@ header, main, footer {
   letter-spacing: -0.02em;
 }
 
-.brand-badge {
-  width: 30px;
-  height: 30px;
+.brand-logo {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: var(--peach-soft);
-  border: 1.6px solid var(--ink);
-  display: grid;
-  place-items: center;
-  font-size: 0.92rem;
-  font-weight: 800;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
   transition: transform 0.25s ease;
 }
 
-.brand:hover .brand-badge {
+.brand:hover .brand-logo {
   transform: rotate(-12deg) scale(1.08);
 }
 
