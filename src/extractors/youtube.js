@@ -158,7 +158,7 @@ async function fetchInnertubePlayer(videoId) {
 
   if (botCheckDetected) {
     throw new Error(
-      'YouTube is blocking requests from this Netlify function with a bot check. Set BACKEND_API_URL to a hosted yt-dlp backend, or connect one in Engine & Cookies.'
+      'YouTube is blocking requests from this serverless function with a bot check. Set BACKEND_API_URL to a hosted yt-dlp backend, or connect one in Engine & Cookies.'
     );
   }
 
@@ -176,7 +176,7 @@ export async function extractYouTubeServerless(rawUrl, platformInfo) {
   if (status && status !== 'OK') {
     const reason = data?.playabilityStatus?.reason || `Playability status: ${status}`;
     throw new Error(
-      `Serverless extractor blocked (${reason}). Connect your local yt-dlp backend URL in Engine & Cookies for full YouTube support.`
+      `Serverless extractor blocked (${reason}). Connect your yt-dlp backend URL in Engine & Cookies for full YouTube support.`
     );
   }
 

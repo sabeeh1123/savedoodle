@@ -52,13 +52,16 @@ const apiBaseInput = document.getElementById('apiBaseInput');
 const saveApiBaseBtn = document.getElementById('saveApiBaseBtn');
 const resetApiBaseBtn = document.getElementById('resetApiBaseBtn');
 
-const HISTORY_KEY = 'clipdoodle_history_v1';
-const API_BASE_KEY = 'clipdoodle_api_base_v1';
+const HISTORY_KEY = 'savedoodle_history_v1';
+const API_BASE_KEY = 'savedoodle_api_base_v1';
+const DEFAULT_API_BASE = window.location.hostname.endsWith('.vercel.app')
+  ? ''
+  : 'https://savedoodllyy.onrender.com';
 let activeJobId = null;
 let activeEventSource = null;
 
 function getApiBase() {
-  return (localStorage.getItem(API_BASE_KEY) || '').replace(/\/+$/, '');
+  return (localStorage.getItem(API_BASE_KEY) || DEFAULT_API_BASE).replace(/\/+$/, '');
 }
 
 function apiUrl(path) {
@@ -129,6 +132,30 @@ function showError(msg) {
 function clearError() {
   errorBanner.textContent = '';
   errorBanner.classList.add('hidden');
+}
+
+function getPastedUrl(text) {
+  const match = text.match(/https?:\/\/[^\s<>"']+/i);
+  if (!match) return null;
+
+  const candidate = match[0].replace(/[),.!?;:]+$/, '');
+  try {
+    const url = new URL(candidate);
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+function resolvePastedText(text) {
+  const url = getPastedUrl(text);
+  if (!url) return false;
+
+  urlInput.value = url;
+  detectChip(url);
+  clearInputBtn.classList.remove('hidden');
+  resolveLink(url);
+  return true;
 }
 
 function setLoading(loading) {
@@ -499,6 +526,14 @@ urlInput.addEventListener('input', () => {
   clearInputBtn.classList.toggle('hidden', !urlInput.value.trim());
 });
 
+urlInput.addEventListener('paste', (event) => {
+  const text = event.clipboardData?.getData('text');
+  if (!text || !getPastedUrl(text)) return;
+
+  event.preventDefault();
+  resolvePastedText(text);
+});
+
 clearInputBtn.addEventListener('click', () => {
   urlInput.value = '';
   detectChip('');
@@ -511,6 +546,7 @@ pasteBtn.addEventListener('click', async () => {
   try {
     const clip = await navigator.clipboard.readText();
     if (clip) {
+      if (resolvePastedText(clip)) return;
       urlInput.value = clip.trim();
       detectChip(clip);
       clearInputBtn.classList.remove('hidden');

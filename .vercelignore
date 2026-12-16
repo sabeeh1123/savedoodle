@@ -1,0 +1,8 @@
+node_modules/
+bin/
+.cookies/
+*.zip
+.DS_Store
+server.js
+src/ytdlp.js
+src/jobs.js

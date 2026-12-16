@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "start:tunnel": "node server.js & lt --port 3456 --subdomain clipdoodle-studio-api",
+    "start:tunnel": "node server.js & lt --port 3456 --subdomain savedoodle-studio-api",
     "dev": "node --watch server.js",
     "test": "node --test",
     "deploy:cloudflare": "wrangler deploy"

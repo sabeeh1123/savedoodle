@@ -79,7 +79,7 @@ test('reports YouTube player HTTP errors', async () => {
   }
 });
 
-test('explains how to resolve YouTube bot checks on Netlify', async () => {
+test('explains how to resolve YouTube bot checks in serverless deployment', async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (_url, options = {}) => {
     if (options.method !== 'POST') return response({ text: pageHtml });
@@ -99,7 +99,7 @@ test('explains how to resolve YouTube bot checks on Netlify', async () => {
         'https://www.youtube.com/watch?v=abc12345678',
         { label: 'YouTube' }
       ),
-      /YouTube is blocking requests from this Netlify function.*BACKEND_API_URL/
+      /YouTube is blocking requests from this serverless function.*BACKEND_API_URL/
     );
   } finally {
     globalThis.fetch = originalFetch;
